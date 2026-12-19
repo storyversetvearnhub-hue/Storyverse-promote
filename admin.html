@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>StoryVerse Promotion & Earning Hub</title>
+
+<style>
+:root{
+  --bg:#0b1220;
+  --card:#151f30;
+  --text:#f4f7fb;
+  --muted:#aab5c5;
+  --primary:#7057e8;
+  --green:#19b879;
+  --border:#29364b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  padding:18px;
+  background:#111b2c;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header h2{margin:0;color:#a99aff}
+.container{max-width:1000px;margin:auto;padding:18px}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:16px;
+}
+input,textarea,select,button{
+  width:100%;
+  padding:13px;
+  margin:7px 0;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#0d1727;
+  color:white;
+  font-size:15px;
+}
+button{
+  background:var(--primary);
+  border:0;
+  cursor:pointer;
+  font-weight:bold;
+}
+button.green{background:var(--green)}
+button.red{background:#d94355}
+nav{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+nav button{width:auto;flex:1;min-width:100px}
+.page{display:none}
+.page.active{display:block}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;
+}
+.stat{
+  background:#202d42;
+  padding:15px;
+  border-radius:10px;
+}
+.stat strong{display:block;font-size:22px;margin-top:8px}
+.small{color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.item{
+  padding:13px;
+  border-bottom:1px solid var(--border);
+}
+a{color:#a99aff}
+img,video{max-width:100%;border-radius:10px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>StoryVerse</h2>
+  <button id="logoutBtn" class="red hidden" style="width:auto">Logout</button>
+</header>
+
+<div class="container">
+
+<section id="authSection">
+  <div class="card">
+    <h2>Welcome to StoryVerse</h2>
+    <p class="small">Create an account or sign in to continue.</p>
+
+    <div id="loginForm">
+      <h3>Login</h3>
+      <input id="loginEmail" type="email" placeholder="Email address">
+      <input id="loginPassword" type="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p onclick="showRegister()" style="cursor:pointer;color:#a99aff">
+        Create a new account
+      </p>
+    </div>
+
+    <div id="registerForm" class="hidden">
+      <h3>Create Account</h3>
+      <input id="regName" placeholder="Full name">
+      <input id="regEmail" type="email" placeholder="Email address">
+      <input id="regPassword" type="password" placeholder="Password">
+      <input id="regReferral" placeholder="Referral code (optional)">
+      <button onclick="register()">Register</button>
+      <p onclick="showLogin()" style="cursor:pointer;color:#a99aff">
+        Already registered? Login
+      </p>
+    </div>
+    <p id="authMessage" class="small"></p>
+  </div>
+</section>
+
+<section id="appSection" class="hidden">
+
+  <div class="card">
+    <h3 id="welcome">Welcome</h3>
+    <div class="grid">
+      <div class="stat">Wallet Balance<strong id="balance">₦0</strong></div>
+      <div class="stat">Referral Code<strong id="refCode">---</strong></div>
+    </div>
+  </div>
+
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('tasks')">Tasks</button>
+    <button onclick="showPage('referrals')">Referrals</button>
+    <button onclick="showPage('withdraw')">Withdraw</button>
+    <button onclick="showPage('promotions')">Promote</button>
+    <button onclick="showPage('movies')">Movies</button>
+    <button onclick="showPage('music')">Music</button>
+    <button onclick="showPage('community')">Community</button>
+    <button onclick="showPage('submissions')">Submit Content</button>
+    <button onclick="showPage('account')">Account</button>
+  </nav>
+
+  <div id="home" class="page active">
+    <div class="card">
+      <h2>StoryVerse Promotion & Earning Hub</h2>
+      <p>Complete available tasks, submit proof, promote your business and connect with the community.</p>
+    </div>
+    <div class="card">
+      <h3>Platform Information</h3>
+      <p class="small">Task rewards and withdrawals are subject to administrator review and approval.</p>
+    </div>
+  </div>
+
+  <div id="tasks" class="page">
+    <div class="card">
+      <h2>Available Tasks</h2>
+      <div id="taskList">Loading tasks...</div>
+    </div>
+    <div class="card">
+      <h3>Submit Task Proof</h3>
+      <input id="proofTaskId" placeholder="Task ID">
+      <textarea id="proofText" placeholder="Describe how you completed the task"></textarea>
+      <input id="proofLink" placeholder="Proof link (optional)">
+      <button onclick="submitProof()">Submit Proof</button>
+    </div>
+  </div>
+
+  <div id="referrals" class="page">
+    <div class="card">
+      <h2>Referral Programme</h2>
+      <p>Your referral code:</p>
+      <h2 id="referralCodeDisplay">---</h2>
+      <button onclick="copyReferral()">Copy Referral Code</button>
+      <p class="small">Referral rewards are credited after administrator verification.</p>
+      <div id="referralList"></div>
+    </div>
+  </div>
+
+  <div id="withdraw" class="page">
+    <div class="card">
+      <h2>Request Withdrawal</h2>
+      <input id="withdrawAmount" type="number" min="1" placeholder="Amount in Naira">
+      <select id="bankName">
+        <option value="">Select bank</option>
+        <option>OPay</option>
+        <option>Palmpay</option>
+        <option>Moniepoint</option>
+        <option>Access Bank</option>
+        <option>First Bank</option>
+        <option>GTBank</option>
+        <option>UBA</option>
+        <option>Zenith Bank</option>
+        <option>Other</option>
+      </select>
+      <input id="accountNumber" placeholder="Account number">
+      <input id="accountName" placeholder="Account name">
+      <button onclick="requestWithdrawal()">Submit Withdrawal Request</button>
+      <div id="withdrawHistory"></div>
+    </div>
+  </div>
+
+  <div id="promotions" class="page">
+    <div class="card">
+      <h2>Promotion Packages</h2>
+      <select id="promotionPackage">
+        <option value="Basic">Basic Promotion</option>
+        <option value="Standard">Standard Promotion</option>
+        <option value="Premium">Premium Promotion</option>
+      </select>
+      <input id="businessName" placeholder="Business or page name">
+      <input id="businessLink" placeholder="Business or social media link">
+      <textarea id="promotionDetails" placeholder="Describe what you want promoted"></textarea>
+      <button onclick="requestPromotion()">Submit Promotion Request</button>
+      <div id="promotionHistory"></div>
+    </div>
+
+    <div class="card">
+      <h3>Payment Information</h3>
+      <p>Contact the platform administrator for the current payment details before making payment.</p>
+      <input id="paymentReference" placeholder="Payment reference">
+      <input id="paymentProof" placeholder="Payment proof link">
+      <button onclick="submitPaymentProof()">Submit Payment Proof</button>
+    </div>
+  </div>
+
+  <div id="movies" class="page">
+    <div class="card">
+      <h2>Movie Search</h2>
+      <input id="movieQuery" placeholder="Search movies">
+      <button onclick="searchMovies()">Search Movies</button>
+      <div id="movieResults"></div>
+    </div>
+  </div>
+
+  <div id="music" class="page">
+    <div class="card">
+      <h2>Music Search</h2>
+      <input id="musicQuery" placeholder="Search songs or artists">
+      <button onclick="searchMusic()">Search Music</button>
+      <div id="musicResults"></div>
+    </div>
+  </div>
+
+  <div id="community" class="page">
+    <div class="card">
+      <h2>Community</h2>
+      <textarea id="postText" placeholder="Share something with the community"></textarea>
+      <button onclick="createPost()">Publish Post</button>
+      <div id="communityPosts"></div>
+    </div>
+  </div>
+
+  <div id="submissions" class="page">
+    <div class="card">
+      <h2>Submit Content</h2>
+      <select id="contentType">
+        <option value="Movie">Movie</option>
+        <option value="Music">Music</option>
+        <option value="Other">Other</option>
+      </select>
+      <input id="contentTitle" placeholder="Content title">
+      <input id="contentLink" placeholder="Content link">
+      <textarea id="contentDescription" placeholder="Description and permission/ownership details"></textarea>
+      <button onclick="submitContent()">Submit for Review</button>
+    </div>
+  </div>
+
+  <div id="account" class="page">
+    <div class="card">
+      <h2>My Account</h2>
+      <p id="accountName"></p>
+      <p id="accountEmail"></p>
+      <p id="accountUid" class="small"></p>
+      <button class="red" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+</section>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, addDoc, collection,
+  getDocs, query, where, orderBy, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* SAME FIREBASE PROJECT AS YOUR STORYVERSE ADMIN */
+const firebaseConfig = {
+  apiKey: "AIzaSyCDvThkZnCJdZCFw...",
+  authDomain: "story-verse-earnig.firebaseapp.com",
+  databaseURL: "https://story-verse-earnig-default-rtdb.firebaseio.com",
+  projectId: "story-verse-earnig",
+  storageBucket: "story-verse-earnig.firebasestorage.app",
+  messagingSenderId: "650131396615",
+  appId: "1:650131396615:web:ad655e6412de909d8db2a2",
+  measurementId: "G-ZLQ6G156LX"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let profile = null;
+
+const $ = id => document.getElementById(id);
+const money = value => "₦" + Number(value || 0).toLocaleString("en-NG");
+
+window.showRegister = () => {
+  $("loginForm").classList.add("hidden");
+  $("registerForm").classList.remove("hidden");
+};
+window.showLogin = () => {
+  $("registerForm").classList.add("hidden");
+  $("loginForm").classList.remove("hidden");
+};
+
+window.showPage = page => {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  $(page).classList.add("active");
+  if(page === "tasks") loadTasks();
+  if(page === "community") loadPosts();
+  if(page === "withdraw") loadWithdrawals();
+  if(page === "promotions") loadPromotions();
+  if(page === "referrals") loadReferrals();
+};
+
+function message(text){
+  $("authMessage").textContent = text;
+}
+
+function makeCode(){
+  return "SV" + Math.random().toString(36).substring(2,8).toUpperCase();
+}
+
+window.register = async () => {
+  const name = $("regName").value.trim();
+  const email = $("regEmail").value.trim();
+  const password = $("regPassword").value;
+  const referral = $("regReferral").value.trim().toUpperCase();
+
+  if(!name || !email || password.length < 6){
+    message("Enter your name, valid email and password of at least 6 characters.");
+    return;
+  }
+
+  try{
+    const credential = await createUserWithEmailAndPassword(auth,email,password);
+    const uid = credential.user.uid;
+    const code = makeCode();
+
+    await setDoc(doc(db,"users",uid),{
+      uid,
+      name,
+      email,
+      balance:0,
+      referralCode:code,
+      referredByCode:referral || "",
+      referralCodeUsed:!!referral,
+      createdAt:serverTimestamp()
+    });
+
+    message("Registration successful.");
+  }catch(error){
+    message(error.message);
+  }
+};
+
+window.login = async () => {
+  try{
+    await signInWithEmailAndPassword(
+      auth,
+      $("loginEmail").value.trim(),
+      $("loginPassword").value
+    );
+  }catch(error){
+    message(error.message);
+  }
+};
+
+onAuthStateChanged(auth,async user => {
+  currentUser = user;
+
+  if(!user){
+    $("authSection").classList.remove("hidden");
+    $("appSection").classList.add("hidden");
+    $("logoutBtn").classList.add("hidden");
+    return;
+  }
+
+  try{
+    const snap = await getDoc(doc(db,"users",user.uid));
+    if(!snap.exists()){
+      await signOut(auth);
+      message("Your user profile was not found. Please contact the administrator.");
+      return;
+    }
+
+    profile = snap.data();
+    $("authSection").classList.add("hidden");
+    $("appSection").classList.remove("hidden");
+    $("logoutBtn").classList.remove("hidden");
+
+    updateProfile();
+    loadTasks();
+  }catch(error){
+    alert("Could not load your account: " + error.message);
+  }
+});
+
+function updateProfile(){
+  $("welcome").textContent = "Welcome, " + (profile.name || "Member");
+  $("balance").textContent = money(profile.balance);
+  $("refCode").textContent = profile.referralCode || "---";
+  $("referralCodeDisplay").textContent = profile.referralCode || "---";
+  $("accountName").textContent = "Name: " + (profile.name || "");
+  $("accountEmail").textContent = "Email: " + (profile.email || "");
+  $("accountUid").textContent = "User ID: " + currentUser.uid;
+}
+
+window.logout = () => signOut(auth);
+$("logoutBtn").onclick = window.logout;
+
+window.submitProof = async () => {
+  const taskId = $("proofTaskId").value.trim();
+  const proof = $("proofText").value.trim();
+  const link = $("proofLink").value.trim();
+
+  if(!taskId || !proof){
+    alert("Enter task ID and proof details.");
+    return;
+  }
+
+  try{
+    await addDoc(collection(db,"taskSubmissions"),{
+      uid:currentUser.uid,
+      userId:currentUser.uid,
+      userName:profile.name,
+      taskId,
+      proof,
+      proofLink:link,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+    alert("Task proof submitted for administrator review.");
+    $("proofTaskId").value="";
+    $("proofText").value="";
+    $("proofLink").value="";
+  }catch(error){alert(error.message);}
+};
+
+async function loadTasks(){
+  const box = $("taskList");
+  box.innerHTML = "Loading...";
+  try{
+    const snap = await getDocs(query(collection(db,"tasks"),where("active","==",true)));
+    box.innerHTML = "";
+    snap.forEach(d=>{
+      const t=d.data();
+      box.innerHTML += `
+        <div class="item">
+          <h3>${escapeHtml(t.title || "Task")}</h3>
+          <p>${escapeHtml(t.description || "")}</p>
+          <p>Reward: <b>${money(t.reward)}</b></p>
+          ${t.link ? `<a href="${safeUrl(t.link)}" target="_blank" rel="noopener">Open Task</a>` : ""}
+          <p class="small">Task ID: ${d.id}</p>
+          <button onclick="fillTask('${d.id}')">Submit Proof</button>
+        </div>`;
+    });
+    if(!snap.size) box.textContent="No active tasks available.";
+  }catch(error){box.textContent=error.message;}
+}
+window.fillTask = id => {
+  $("proofTaskId").value=id;
+  showPage("tasks");
+  $("proofText").focus();
+};
+
+window.requestWithdrawal = async () => {
+  const amount = Number($("withdrawAmount").value);
+  const bank = $("bankName").value;
+  const accountNumber = $("accountNumber").value.trim();
+  const accountName = $("accountName").value.trim();
+
+  if(!amount || amount<=0 || !bank || !accountNumber || !accountName){
+    alert("Complete all withdrawal details.");
+    return;
+  }
+
+  try{
+    await addDoc(collection(db,"withdrawals"),{
+      uid:currentUser.uid,
+      userId:currentUser.uid,
+      name:profile.name,
+      email:profile.email,
+      amount,
+      bank,
+      accountNumber,
+      accountName,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+    alert("Withdrawal request submitted for review.");
+    $("withdrawAmount").value="";
+    loadWithdrawals();
+  }catch(error){alert(error.message);}
+};
+
+async function loadWithdrawals(){
+  const box=$("withdrawHistory");
+  box.innerHTML="Loading withdrawal history...";
+  try{
+    const snap=await getDocs(query(collection(db,"withdrawals"),where("uid","==",currentUser.uid)));
+    box.innerHTML="<h3>Withdrawal History</h3>";
+    snap.forEach(d=>{
+      const w=d.data();
+      box.innerHTML+=`<div class="item">${money(w.amount)} — ${escapeHtml(w.status || "pending")}</div>`;
+    });
+  }catch(error){box.textContent=error.message;}
+}
+
+window.requestPromotion = async () => {
+  const packageName=$("promotionPackage").value;
+  const business=$("businessName").value.trim();
+  const link=$("businessLink").value.trim();
+  const details=$("promotionDetails").value.trim();
+
+  if(!business || !link || !details){
+    alert("Complete all promotion details.");
+    return;
+  }
+
+  try{
+    await addDoc(collection(db,"promotions"),{
+      uid:currentUser.uid,
+      userId:currentUser.uid,
+      name:profile.name,
+      email:profile.email,
+      package:packageName,
+      businessName:business,
+      link,
+      details,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+    alert("Promotion request submitted.");
+    loadPromotions();
+  }catch(error){alert(error.message);}
+};
+
+async function loadPromotions(){
+  const box=$("promotionHistory");
+  box.innerHTML="<h3>My Promotion Requests</h3>";
+  try{
+    const snap=await getDocs(query(collection(db,"promotions"),where("uid","==",currentUser.uid)));
+    snap.forEach(d=>{
+      const p=d.data();
+      box.innerHTML+=`<div class="item">${escapeHtml(p.package || "")} — ${escapeHtml(p.status || "pending")}</div>`;
+    });
+  }catch(error){box.innerHTML+="<p>"+error.message+"</p>";}
+}
+
+window.submitPaymentProof = async () => {
+  const reference=$("paymentReference").value.trim();
+  const proof=$("paymentProof").value.trim();
+  if(!reference || !proof){alert("Enter payment reference and proof link.");return;}
+
+  try{
+    await addDoc(collection(db,"payments"),{
+      uid:currentUser.uid,
+      name:profile.name,
+      reference,
+      proof,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+    alert("Payment proof submitted.");
+  }catch(error){alert(error.message);}
+};
+
+window.copyReferral = async () => {
+  await navigator.clipboard.writeText(profile.referralCode || "");
+  alert("Referral code copied.");
+};
+
+async function loadReferrals(){
+  const box=$("referralList");
+  box.innerHTML="<h3>People referred</h3>";
+  try{
+    const snap=await getDocs(query(collection(db,"users"),where("referredByCode","==",profile.referralCode)));
+    snap.forEach(d=>{
+      box.innerHTML+=`<div class="item">${escapeHtml(d.data().name || "Member")}</div>`;
+    });
+    if(!snap.size) box.innerHTML+="No referrals yet.";
+  }catch(error){box.innerHTML+=error.message;}
+}
+
+window.searchMovies = async () => {
+  const term=$("movieQuery").value.trim();
+  if(!term)return;
+  $("movieResults").innerHTML="Searching...";
+  try{
+    const response=await fetch("https://itunes.apple.com/search?term="+encodeURIComponent(term)+"&entity=movie&limit=15");
+    const data=await response.json();
+    $("movieResults").innerHTML=data.results.map(m=>`
+      <div class="item">
+        <h3>${escapeHtml(m.trackName || "")}</h3>
+        ${m.artworkUrl100 ? `<img src="${safeUrl(m.artworkUrl100)}" alt="">` : ""}
+        <p>${escapeHtml(m.primaryGenreName || "")}</p>
+        ${m.trackViewUrl ? `<a target="_blank" rel="noopener" href="${safeUrl(m.trackViewUrl)}">View details</a>` : ""}
+      </div>`).join("") || "No results found.";
+  }catch(error){$("movieResults").textContent=error.message;}
+};
+
+window.searchMusic = async () => {
+  const term=$("musicQuery").value.trim();
+  if(!term)return;
+  $("musicResults").innerHTML="Searching...";
+  try{
+    const response=await fetch("https://itunes.apple.com/search?term="+encodeURIComponent(term)+"&entity=song&limit=15");
+    const data=await response.json();
+    $("musicResults").innerHTML=data.results.map(m=>`
+      <div class="item">
+        <h3>${escapeHtml(m.trackName || "")}</h3>
+        <p>${escapeHtml(m.artistName || "")}</p>
+        ${m.artworkUrl100 ? `<img src="${safeUrl(m.artworkUrl100)}" alt="">` : ""}
+        ${m.previewUrl ? `<audio controls src="${safeUrl(m.previewUrl)}"></audio>` : ""}
+      </div>`).join("") || "No results found.";
+  }catch(error){$("musicResults").textContent=error.message;}
+};
+
+window.createPost = async () => {
+  const content=$("postText").value.trim();
+  if(!content){alert("Write something first.");return;}
+  try{
+    await addDoc(collection(db,"posts"),{
+      uid:currentUser.uid,
+      name:profile.name,
+      content,
+      createdAt:serverTimestamp()
+    });
+    $("postText").value="";
+    loadPosts();
+  }catch(error){alert(error.message);}
+};
+
+async function loadPosts(){
+  const box=$("communityPosts");
+  box.innerHTML="Loading posts...";
+  try{
+    const snap=await getDocs(query(collection(db,"posts"),orderBy("createdAt","desc")));
+    box.innerHTML="";
+    snap.forEach(d=>{
+      const p=d.data();
+      box.innerHTML+=`<div class="item"><b>${escapeHtml(p.name || "Member")}</b><p>${escapeHtml(p.content || "")}</p></div>`;
+    });
+    if(!snap.size)box.textContent="No community posts yet.";
+  }catch(error){box.textContent=error.message;}
+}
+
+window.submitContent = async () => {
+  const type=$("contentType").value;
+  const title=$("contentTitle").value.trim();
+  const link=$("contentLink").value.trim();
+  const description=$("contentDescription").value.trim();
+
+  if(!title || !link || !description){
+    alert("Complete all content submission fields.");
+    return;
+  }
+
+  try{
+    await addDoc(collection(db,"submissions"),{
+      uid:currentUser.uid,
+      name:profile.name,
+      type,title,link,description,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+    alert("Content submitted for review.");
+    $("contentTitle").value="";
+    $("contentLink").value="";
+    $("contentDescription").value="";
+  }catch(error){alert(error.message);}
+};
+
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function safeUrl(value){
+  try{
+    const u=new URL(value);
+    return ["https:","http:"].includes(u.protocol) ? u.href : "#";
+  }catch{return "#";}
+}
+</script>
+</body>
+</html>
