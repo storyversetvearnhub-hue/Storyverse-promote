@@ -2,806 +2,141 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>StoryVerse Promotion & Earning Hub</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b6b45">
+<title>StoryVerse Ads | Advertise, Promote & Grow</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
-header{background:#151f30;padding:18px;text-align:center}
-header h1{margin:0;color:#39d98a}
-header p{color:#b8c4d6}
-.container{max-width:1000px;margin:auto;padding:15px}
-.card{background:#151f30;padding:18px;border-radius:12px;margin:15px 0}
-input,textarea,select,button{width:100%;padding:12px;margin:7px 0;border-radius:7px;border:1px solid #34445c;font-size:15px}
-input,textarea,select{background:#0b1220;color:white}
-button{background:#20c77a;color:#071b13;font-weight:bold;border:0;cursor:pointer}
-button.secondary{background:#34445c;color:white}
-button.danger{background:#d94848;color:white}
-nav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
-nav button{width:auto;flex:1;min-width:100px}
-.page{display:none}
-.page.active{display:block}
-.hidden{display:none!important}
-.small{font-size:13px;color:#aab8cc}
-.item{padding:12px;background:#0b1220;border-radius:8px;margin:9px 0}
-.item h3{margin:4px 0;color:#39d98a}
-a{color:#39d98a}
-.stat{display:inline-block;background:#0b1220;padding:14px;margin:5px;border-radius:8px;min-width:130px}
-.stat b{display:block;font-size:21px;color:#39d98a}
-#message{padding:10px;border-radius:7px;margin:8px 0}
-footer{text-align:center;padding:25px;color:#9ba9bd}
+:root{--green:#087443;--dark:#10251d;--mint:#e9f7ef;--gold:#f2b544;--muted:#64748b;--line:#e2e8f0;--bg:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#17211c}
+header{background:linear-gradient(120deg,#075b38,#0d8954);color:#fff;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:20px;letter-spacing:.2px}.brand span{color:#ffe0a0}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,a.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;text-decoration:none}
+nav button{background:#ffffff20;color:white}.nav-active{background:#fff!important;color:var(--green)!important}
+main{max-width:1080px;margin:28px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#0b3928,#087443);color:#fff;border-radius:22px;padding:38px 28px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 13px}.hero p{font-size:16px;line-height:1.65;color:#e4f5eb;max-width:620px}.hero-card{background:#ffffff14;border:1px solid #ffffff35;border-radius:18px;padding:20px}.hero-card strong{font-size:28px;display:block;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #0b392808}.card h3{margin:8px 0}.price{font-size:27px;font-weight:900;color:var(--green)}.muted{color:var(--muted);font-size:14px;line-height:1.55}
+section{margin:24px 0}.section-title{font-size:24px;margin:0 0 13px}.btn-primary{background:var(--gold);color:#26301f}.btn-green{background:var(--green);color:white}.btn-light{background:var(--mint);color:var(--green)}.hidden{display:none!important}
+.panel{max-width:700px;margin:20px auto}.panel h2{margin-top:0}
+label{display:block;font-weight:700;font-size:14px;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff}textarea{min-height:80px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.notice{padding:13px;border-radius:10px;background:#fff8e8;border:1px solid #f3d48c;color:#684b0c;font-size:14px;line-height:1.5;margin:13px 0}
+.success{background:#eaf8ef;border:1px solid #a7dfba;color:#155b31}.error{background:#fff0f0;border:1px solid #f2b5b5;color:#8a2020}
+.status{padding:5px 9px;border-radius:20px;background:#fff3d6;color:#79510a;font-size:12px;font-weight:700}
+footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:13px}
+.small{font-size:12px;color:var(--muted)}.campaign{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:#fff}
+@media(max-width:750px){.hero{grid-template-columns:1fr;padding:28px 20px}.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}main{margin-top:16px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<h1>StoryVerse</h1>
-<p>Promotion • Earning • Entertainment • Community</p>
+ <div class="brand">STORYVERSE <span>ADS</span></div>
+ <nav>
+  <button class="nav-active" data-view="home">Home</button>
+  <button data-view="packages">Packages</button>
+  <button data-view="submit">Advertise</button>
+  <button data-view="account">My Campaigns</button>
+  <button data-view="login" id="authNav">Login / Register</button>
+ </nav>
 </header>
+<main>
+<div id="message" class="notice hidden"></div>
 
-<div class="container">
-
-<div id="message" class="hidden"></div>
-
-<!-- AUTHENTICATION -->
-<section id="authSection">
-
-<div class="card">
-<h2>Create Account</h2>
-<input id="regName" placeholder="Full Name">
-<input id="regEmail" type="email" placeholder="Email Address">
-<input id="regPassword" type="password" placeholder="Create Password">
-<input id="referralInput" placeholder="Referral Code (Optional)">
-<button onclick="registerUser()">Register Account</button>
-</div>
-
-<div class="card">
-<h2>Member Login</h2>
-<input id="loginEmail" type="email" placeholder="Email Address">
-<input id="loginPassword" type="password" placeholder="Password">
-<button onclick="loginUser()">Login</button>
-<button class="secondary" onclick="resetPassword()">Forgot Password?</button>
+<div id="home" class="view">
+ <div class="hero">
+  <div><div style="font-weight:800;color:#ffdf9b">DIGITAL ADVERTISING FOR GROWING BUSINESSES</div>
+   <h1>Your Business Deserves to Be Seen.</h1>
+   <p>Promote your website, products, services and social media pages through affordable digital campaigns. StoryVerse Ads connects advertisers with the StoryVerse promotional network.</p>
+   <button class="btn-primary" onclick="showView('submit')">Start Advertising</button>
+   <button class="btn-light" onclick="showView('packages')">View Packages</button>
+  </div>
+  <div class="hero-card"><div>One platform for your promotion</div><strong>Advertise • Promote • Grow</strong><div class="muted" style="color:#e4f5eb">Submit your campaign, receive payment verification and follow its progress from your account.</div></div>
+ </div>
+ <section><h2 class="section-title">What can you promote?</h2><div class="grid">
+  <div class="card"><h3>🌐 Websites & Apps</h3><p class="muted">Introduce your website, blog, online store or mobile application to new audiences.</p></div>
+  <div class="card"><h3>📱 Social Media</h3><p class="muted">Promote public Facebook, Instagram, TikTok, YouTube and Telegram pages or channels.</p></div>
+  <div class="card"><h3>🛍️ Products & Services</h3><p class="muted">Showcase your products, business services, events and legitimate offers.</p></div>
+ </div></section>
+ <div class="notice">Campaigns are reviewed before publication. Promotion does not guarantee sales, followers or a specific number of views. We do not accept scams, misleading claims, fake engagement or prohibited content.</div>
 </div>
 
-</section>
-
-<!-- MAIN WEBSITE -->
-<section id="appSection" class="hidden">
-
-<div class="card">
-<h2 id="welcome">Welcome</h2>
-<div class="stat">Wallet Balance<b id="balance">₦0</b></div>
-<div class="stat">Referral Code<b id="myReferral">---</b></div>
-<div class="stat">Account Status<b>Active</b></div>
-<button class="danger" onclick="logoutUser()">Logout</button>
+<div id="packages" class="view hidden">
+ <h2 class="section-title">Advertising packages</h2>
+ <p class="muted">Choose a starting budget. Final placements, duration and deliverables must be confirmed before payment.</p>
+ <div class="grid">
+  <div class="card"><div class="muted">STARTER</div><h3>Basic Promotion</h3><div class="price">₦1,000</div><p class="muted">For individuals and small businesses testing a campaign.</p><button class="btn-green" onclick="choosePackage(1000,'Basic Promotion')">Choose package</button></div>
+  <div class="card"><div class="muted">POPULAR</div><h3>Business Promotion</h3><div class="price">₦2,500</div><p class="muted">For businesses seeking broader promotional exposure.</p><button class="btn-green" onclick="choosePackage(2500,'Business Promotion')">Choose package</button></div>
+  <div class="card"><div class="muted">GROWTH</div><h3>Premium Promotion</h3><div class="price">₦5,000</div><p class="muted">For campaigns requiring a larger promotional budget.</p><button class="btn-green" onclick="choosePackage(5000,'Premium Promotion')">Choose package</button></div>
+  <div class="card"><div class="muted">PRO</div><h3>Professional Campaign</h3><div class="price">₦10,000</div><p class="muted">For established brands and multi-channel campaigns.</p><button class="btn-green" onclick="choosePackage(10000,'Professional Campaign')">Choose package</button></div>
+  <div class="card"><div class="muted">CUSTOM</div><h3>Enterprise Campaign</h3><div class="price">₦20,000</div><p class="muted">For larger campaigns. Contact support to confirm deliverables.</p><button class="btn-green" onclick="choosePackage(20000,'Enterprise Campaign')">Choose package</button></div>
+ </div>
+ <div class="notice">Important: These are proposed package prices. Do not pay until StoryVerse has confirmed the campaign deliverables, duration and current payment details.</div>
 </div>
 
-<nav>
-<button onclick="showPage('dashboard')">Dashboard</button>
-<button onclick="showPage('tasks')">Tasks</button>
-<button onclick="showPage('wallet')">Wallet</button>
-<button onclick="showPage('promotions')">Promotions</button>
-<button onclick="showPage('referrals')">Referrals</button>
-<button onclick="showPage('movies')">Movies</button>
-<button onclick="showPage('music')">Music</button>
-<button onclick="showPage('community')">Community</button>
-<button onclick="showPage('submissions')">Submit Content</button>
-<button onclick="showPage('account')">Account</button>
-</nav>
-
-<!-- DASHBOARD -->
-<div id="dashboard" class="page active">
-<div class="card">
-<h2>Member Dashboard</h2>
-<p>Welcome to StoryVerse. Complete available tasks, submit your proofs and request withdrawals when eligible.</p>
-<div id="dashboardInfo"></div>
-</div>
+<div id="login" class="view hidden">
+ <div class="panel"><h2>Advertiser account</h2><p class="muted">Sign in or create an account to submit and track your advertising campaigns.</p>
+  <div class="row"><div><label>Full name / Business contact</label><input id="authName" placeholder="Your name"></div><div><label>Email address</label><input id="authEmail" type="email" placeholder="name@example.com"></div></div>
+  <label>Password</label><input id="authPassword" type="password" minlength="6" placeholder="At least 6 characters">
+  <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px"><button class="btn-green" onclick="registerUser()">Create account</button><button class="btn-light" onclick="loginUser()">Sign in</button><button class="btn-light" onclick="resetPassword()">Forgot password?</button></div>
+  <p class="small">Use the same email and password for future campaign updates.</p>
+ </div>
 </div>
 
-<!-- TASKS -->
-<div id="tasks" class="page">
-<div class="card">
-<h2>Available Earning Tasks</h2>
-<div id="taskList">Loading tasks...</div>
-</div>
-</div>
-
-<!-- WALLET -->
-<div id="wallet" class="page">
-<div class="card">
-<h2>Wallet</h2>
-<h2 id="walletBalance">₦0</h2>
-<p class="small">Your wallet balance is managed by the administrator.</p>
-<h3>Request Withdrawal</h3>
-<input id="withdrawAmount" type="number" placeholder="Amount in Naira">
-<select id="withdrawMethod">
-<option value="Bank Transfer">Bank Transfer</option>
-</select>
-<input id="bankName" placeholder="Bank Name">
-<input id="accountName" placeholder="Account Name">
-<input id="accountNumber" placeholder="Account Number">
-<button onclick="requestWithdrawal()">Submit Withdrawal Request</button>
-<h3>My Withdrawal Requests</h3>
-<div id="withdrawalList"></div>
-</div>
+<div id="submit" class="view hidden">
+ <div class="panel"><h2>Submit an advertisement</h2><p class="muted">Sign in first. Your campaign will be sent to the existing StoryVerse promotionOrders collection for admin review.</p>
+  <div class="notice">Payment details are provided by StoryVerse support after your campaign request is reviewed. Do not transfer money to unofficial accounts.</div>
+  <label>Business / advertiser name</label><input id="businessName" placeholder="Business or brand name">
+  <div class="row"><div><label>Promotion category</label><select id="promotionType"><option value="Website">Website</option><option value="Facebook Page">Facebook Page</option><option value="Instagram Account">Instagram Account</option><option value="TikTok Account">TikTok Account</option><option value="YouTube Channel">YouTube Channel</option><option value="WhatsApp Channel / Group">WhatsApp Channel / Group</option><option value="Telegram Channel">Telegram Channel</option><option value="Mobile App">Mobile App</option><option value="Product / Service">Product / Service</option><option value="Other">Other</option></select></div>
+  <div><label>Advertising package</label><select id="packageSelect" onchange="syncAmount()"><option value="1000|Basic Promotion">₦1,000 – Basic Promotion</option><option value="2500|Business Promotion">₦2,500 – Business Promotion</option><option value="5000|Premium Promotion">₦5,000 – Premium Promotion</option><option value="10000|Professional Campaign">₦10,000 – Professional Campaign</option><option value="20000|Enterprise Campaign">₦20,000 – Enterprise Campaign</option></select></div></div>
+  <label>Website / social media / advert link</label><input id="promotionLink" type="url" placeholder="https://...">
+  <label>What would you like us to promote?</label><textarea id="campaignDescription" placeholder="Describe your business, product, audience and campaign goal."></textarea>
+  <label>Preferred campaign duration (requested)</label><select id="duration"><option>To be agreed with StoryVerse</option><option>1 day</option><option>3 days</option><option>7 days</option><option>14 days</option><option>30 days</option></select>
+  <label>Payment proof (optional until payment instructions are confirmed)</label><input id="paymentProofFile" type="file" accept="image/*">
+  <label>Payment reference / note</label><input id="paymentProofNote" placeholder="Leave blank if payment has not been made">
+  <div class="notice">Submitting this form is a campaign request, not confirmation of payment or publication. Admin will contact you with payment instructions and confirm the deliverables.</div>
+  <button class="btn-green" id="submitBtn" onclick="submitCampaign()">Submit campaign request</button>
+ </div>
 </div>
 
-<!-- PROMOTIONS -->
-<div id="promotions" class="page">
-<div class="card">
-<h2>Promote Your Business</h2>
-<p>Submit a promotion request for administrator review.</p>
-<input id="promotionName" placeholder="Your Name">
-<input id="promotionTitle" placeholder="Promotion Title">
-<textarea id="promotionDescription" placeholder="Describe your advertisement"></textarea>
-<input id="promotionLink" placeholder="Website or Social Media Link">
-<select id="promotionPackage">
-<option value="Basic">Basic Promotion</option>
-<option value="Standard">Standard Promotion</option>
-<option value="Premium">Premium Promotion</option>
-</select>
-<button onclick="submitPromotion()">Submit Promotion Request</button>
-<h3>My Promotion Requests</h3>
-<div id="promotionList"></div>
+<div id="account" class="view hidden">
+ <div class="panel"><h2>My campaigns</h2><div id="accountStatus" class="muted">Sign in to view your campaign requests.</div><div id="campaignList"></div><button class="btn-light" onclick="logoutUser()">Sign out</button></div>
 </div>
-</div>
-
-<!-- REFERRALS -->
-<div id="referrals" class="page">
-<div class="card">
-<h2>Referral Programme</h2>
-<p>Share your referral code with friends.</p>
-<h2 id="referralDisplay">---</h2>
-<p class="small">Referral rewards are credited only after administrator verification.</p>
-<button onclick="copyReferral()">Copy Referral Code</button>
-<div id="referralInfo"></div>
-</div>
-</div>
-
-<!-- MOVIES -->
-<div id="movies" class="page">
-<div class="card">
-<h2>Movie Search</h2>
-<input id="movieSearch" placeholder="Search movie title">
-<button onclick="searchMovies()">Search Movies</button>
-<div id="movieResults"></div>
-</div>
-</div>
-
-<!-- MUSIC -->
-<div id="music" class="page">
-<div class="card">
-<h2>Music Search</h2>
-<input id="musicSearch" placeholder="Search song or artist">
-<button onclick="searchMusic()">Search Music</button>
-<div id="musicResults"></div>
-</div>
-</div>
-
-<!-- COMMUNITY -->
-<div id="community" class="page">
-<div class="card">
-<h2>StoryVerse Community</h2>
-<textarea id="postText" placeholder="Write something for the community..."></textarea>
-<button onclick="publishPost()">Publish Post</button>
-<div id="communityPosts"></div>
-</div>
-</div>
-
-<!-- CONTENT SUBMISSIONS -->
-<div id="submissions" class="page">
-<div class="card">
-<h2>Submit Movie or Music Information</h2>
-<input id="contentTitle" placeholder="Movie or Song Title">
-<select id="contentType">
-<option value="Movie">Movie</option>
-<option value="Music">Music</option>
-<option value="Other">Other</option>
-</select>
-<input id="contentArtist" placeholder="Artist / Director (Optional)">
-<input id="contentLink" placeholder="Official Link">
-<textarea id="contentDescription" placeholder="Additional information"></textarea>
-<button onclick="submitContent()">Submit Content</button>
-<div id="mySubmissions"></div>
-</div>
-</div>
-
-<!-- ACCOUNT -->
-<div id="account" class="page">
-<div class="card">
-<h2>My Account</h2>
-<p id="accountName"></p>
-<p id="accountEmail"></p>
-<p id="accountUid" class="small"></p>
-</div>
-</div>
-
-</section>
-</div>
-
-<footer>
-StoryVerse Promotion & Earning Hub<br>
-Entertainment • Promotion • Community
-</footer>
+</main>
+<footer>© <span id="year"></span> StoryVerse Ads. Advertise • Promote • Grow.<br>For support, contact the official StoryVerse customer service channel.</footer>
 
 <script type="module">
-
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
-getAuth,
-createUserWithEmailAndPassword,
-signInWithEmailAndPassword,
-sendPasswordResetEmail,
-onAuthStateChanged,
-signOut,
-updateProfile
-} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
-getFirestore,
-doc,
-setDoc,
-getDoc,
-addDoc,
-collection,
-query,
-where,
-getDocs,
-orderBy,
-serverTimestamp,
-onSnapshot
-} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-
-/* YOUR FIREBASE CONFIGURATION */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, addDoc, collection, query, where, orderBy, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-apiKey: "AIzaSyCDvThkZnCJdZCFwLGi2t86S7L-61Wo0fU",
-authDomain: "storyverse-easy-download.firebaseapp.com",
-databaseURL: "https://storyverse-easy-download-default-rtdb.firebaseio.com",
-projectId: "storyverse-easy-download",
-storageBucket: "storyverse-easy-download.firebasestorage.app",
-messagingSenderId: "24987930547",
-appId: "1:24987930547:web:0debc43b96030bd36b45c6",
-measurementId: "G-X11K5W1D20"
+ apiKey: "AIzaSyAkDGP6ML77vHL9dmt4iZChaKg-7fbMceE",
+ authDomain: "story-verse-earnig.firebaseapp.com",
+ projectId: "story-verse-earnig",
+ storageBucket: "story-verse-earnig.firebasestorage.app",
+ messagingSenderId: "650131396615",
+ appId: "1:650131396615:web:ad655e6412de909d8db2a2"
 };
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-let currentUser = null;
-let currentProfile = null;
-let unsubscribeUser = null;
-
-
-/* GENERAL FUNCTIONS */
-
-function notify(message){
-const box=document.getElementById("message");
-box.textContent=message;
-box.classList.remove("hidden");
-setTimeout(()=>box.classList.add("hidden"),5000);
-}
-
-function naira(amount){
-return "₦"+Number(amount||0).toLocaleString("en-NG");
-}
-
-window.showPage=function(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-if(id==="tasks")loadTasks();
-if(id==="wallet")loadWithdrawals();
-if(id==="promotions")loadPromotions();
-if(id==="community")loadPosts();
-if(id==="submissions")loadSubmissions();
-};
-
-
-/* REGISTRATION */
-
-window.registerUser=async function(){
-const name=document.getElementById("regName").value.trim();
-const email=document.getElementById("regEmail").value.trim();
-const password=document.getElementById("regPassword").value;
-const referral=document.getElementById("referralInput").value.trim();
-
-if(!name||!email||!password){
-notify("Please complete all required registration fields.");
-return;
-}
-
-if(password.length<6){
-notify("Password must contain at least 6 characters.");
-return;
-}
-
-try{
-const credential=await createUserWithEmailAndPassword(auth,email,password);
-await updateProfile(credential.user,{displayName:name});
-
-const referralCode="SV"+credential.user.uid.substring(0,8).toUpperCase();
-
-await setDoc(doc(db,"users",credential.user.uid),{
-uid:credential.user.uid,
-name:name,
-email:email,
-balance:0,
-referralCode:referralCode,
-referredByCode:referral,
-referralCodeUsed:false,
-referredBy:"",
-referralBonusCredited:false,
-createdAt:serverTimestamp(),
-status:"active"
-});
-
-notify("Registration successful!");
-}catch(error){
-notify(error.message);
-}
-};
-
-
-/* LOGIN */
-
-window.loginUser=async function(){
-const email=document.getElementById("loginEmail").value.trim();
-const password=document.getElementById("loginPassword").value;
-
-try{
-await signInWithEmailAndPassword(auth,email,password);
-notify("Login successful.");
-}catch(error){
-notify(error.message);
-}
-};
-
-window.resetPassword=async function(){
-const email=document.getElementById("loginEmail").value.trim();
-if(!email){notify("Enter your email address first.");return;}
-try{
-await sendPasswordResetEmail(auth,email);
-notify("Password reset email sent.");
-}catch(error){notify(error.message);}
-};
-
-window.logoutUser=async function(){
-if(unsubscribeUser)unsubscribeUser();
-await signOut(auth);
-};
-
-
-/* AUTH STATE */
-
-onAuthStateChanged(auth,async user=>{
-currentUser=user;
-
-if(user){
-document.getElementById("authSection").classList.add("hidden");
-document.getElementById("appSection").classList.remove("hidden");
-
-const userRef=doc(db,"users",user.uid);
-
-unsubscribeUser=onSnapshot(userRef,snap=>{
-if(snap.exists()){
-currentProfile=snap.data();
-updateDashboard();
-}else{
-notify("Your member profile was not found.");
-}
-});
-
-}else{
-document.getElementById("authSection").classList.remove("hidden");
-document.getElementById("appSection").classList.add("hidden");
-}
-});
-
-
-function updateDashboard(){
-if(!currentProfile)return;
-
-const balance=naira(currentProfile.balance);
-document.getElementById("welcome").textContent="Welcome, "+(currentProfile.name||"Member");
-document.getElementById("balance").textContent=balance;
-document.getElementById("walletBalance").textContent=balance;
-document.getElementById("myReferral").textContent=currentProfile.referralCode||"---";
-document.getElementById("referralDisplay").textContent=currentProfile.referralCode||"---";
-
-document.getElementById("accountName").textContent="Name: "+(currentProfile.name||"");
-document.getElementById("accountEmail").textContent="Email: "+(currentProfile.email||"");
-document.getElementById("accountUid").textContent="User ID: "+currentUser.uid;
-
-document.getElementById("dashboardInfo").innerHTML=
-"<p>Account: "+(currentProfile.status||"Active")+"</p>"+
-"<p>Wallet: "+balance+"</p>";
-}
-
-
-/* TASKS */
-
-async function loadTasks(){
-const box=document.getElementById("taskList");
-box.innerHTML="Loading tasks...";
-
-try{
-const snapshot=await getDocs(collection(db,"tasks"));
-box.innerHTML="";
-
-snapshot.forEach(taskDoc=>{
-const task=taskDoc.data();
-if(task.active===false)return;
-
-const div=document.createElement("div");
-div.className="item";
-
-const title=document.createElement("h3");
-title.textContent=task.title||"Task";
-
-const description=document.createElement("p");
-description.textContent=task.description||"";
-
-const reward=document.createElement("p");
-reward.textContent="Reward: "+naira(task.reward);
-
-const link=document.createElement("a");
-link.href=task.link||"#";
-link.target="_blank";
-link.rel="noopener";
-link.textContent="Open Task";
-
-const proof=document.createElement("textarea");
-proof.placeholder="Paste proof or completion details";
-
-const button=document.createElement("button");
-button.textContent="Submit Task Proof";
-button.onclick=()=>submitTaskProof(taskDoc.id,proof.value);
-
-div.append(title,description,reward,link,proof,button);
-box.appendChild(div);
-});
-
-if(!box.innerHTML)box.textContent="No active tasks available.";
-}catch(error){box.textContent=error.message;}
-}
-
-async function submitTaskProof(taskId,proof){
-if(!proof.trim()){notify("Enter your task proof.");return;}
-
-try{
-await addDoc(collection(db,"taskSubmissions"),{
-uid:currentUser.uid,
-userId:currentUser.uid,
-name:currentProfile.name,
-email:currentUser.email,
-taskId:taskId,
-proof:proof.trim(),
-status:"pending",
-createdAt:serverTimestamp()
-});
-notify("Task proof submitted for review.");
-}catch(error){notify(error.message);}
-}
-
-
-/* WITHDRAWALS */
-
-window.requestWithdrawal=async function(){
-const amount=Number(document.getElementById("withdrawAmount").value);
-const bank=document.getElementById("bankName").value.trim();
-const accountName=document.getElementById("accountName").value.trim();
-const accountNumber=document.getElementById("accountNumber").value.trim();
-
-if(!amount||amount<=0||!bank||!accountName||!accountNumber){
-notify("Complete all withdrawal details.");
-return;
-}
-
-if(amount>Number(currentProfile.balance||0)){
-notify("Insufficient wallet balance.");
-return;
-}
-
-try{
-await addDoc(collection(db,"withdrawals"),{
-uid:currentUser.uid,
-userId:currentUser.uid,
-name:currentProfile.name,
-email:currentUser.email,
-amount:amount,
-bankName:bank,
-accountName:accountName,
-accountNumber:accountNumber,
-status:"pending",
-createdAt:serverTimestamp()
-});
-
-notify("Withdrawal request submitted.");
-document.getElementById("withdrawAmount").value="";
-loadWithdrawals();
-}catch(error){notify(error.message);}
-};
-
-async function loadWithdrawals(){
-const box=document.getElementById("withdrawalList");
-box.innerHTML="Loading...";
-
-try{
-const q=query(collection(db,"withdrawals"),where("uid","==",currentUser.uid));
-const snapshot=await getDocs(q);
-box.innerHTML="";
-
-snapshot.forEach(item=>{
-const d=item.data();
-const div=document.createElement("div");
-div.className="item";
-div.textContent=naira(d.amount)+" — "+(d.status||"pending");
-box.appendChild(div);
-});
-}catch(error){box.textContent=error.message;}
-}
-
-
-/* PROMOTIONS */
-
-window.submitPromotion=async function(){
-const title=document.getElementById("promotionTitle").value.trim();
-const description=document.getElementById("promotionDescription").value.trim();
-const link=document.getElementById("promotionLink").value.trim();
-const pack=document.getElementById("promotionPackage").value;
-
-if(!title||!description){
-notify("Enter your promotion title and description.");
-return;
-}
-
-try{
-await addDoc(collection(db,"promotions"),{
-uid:currentUser.uid,
-userId:currentUser.uid,
-name:currentProfile.name,
-email:currentUser.email,
-title:title,
-description:description,
-link:link,
-package:pack,
-status:"pending",
-createdAt:serverTimestamp()
-});
-notify("Promotion request submitted.");
-loadPromotions();
-}catch(error){notify(error.message);}
-};
-
-async function loadPromotions(){
-const box=document.getElementById("promotionList");
-box.innerHTML="Loading...";
-
-try{
-const q=query(collection(db,"promotions"),where("uid","==",currentUser.uid));
-const snapshot=await getDocs(q);
-box.innerHTML="";
-
-snapshot.forEach(item=>{
-const d=item.data();
-const div=document.createElement("div");
-div.className="item";
-div.textContent=(d.title||"Promotion")+" — "+(d.status||"pending");
-box.appendChild(div);
-});
-}catch(error){box.textContent=error.message;}
-}
-
-
-/* REFERRALS */
-
-window.copyReferral=async function(){
-const code=currentProfile?.referralCode||"";
-try{
-await navigator.clipboard.writeText(code);
-notify("Referral code copied.");
-}catch(error){notify("Your referral code is: "+code);}
-};
-
-
-/* MOVIE SEARCH */
-
-window.searchMovies=async function(){
-const term=document.getElementById("movieSearch").value.trim();
-if(!term){notify("Enter a movie title.");return;}
-
-const box=document.getElementById("movieResults");
-box.innerHTML="Searching...";
-
-try{
-const response=await fetch(
-"https://itunes.apple.com/search?term="+encodeURIComponent(term)+"&entity=movie&limit=15"
-);
-const data=await response.json();
-box.innerHTML="";
-
-data.results.forEach(movie=>{
-const div=document.createElement("div");
-div.className="item";
-
-const title=document.createElement("h3");
-title.textContent=movie.trackName||"Movie";
-
-const image=document.createElement("img");
-image.src=movie.artworkUrl100||"";
-image.alt="";
-image.style.maxWidth="100px";
-
-const link=document.createElement("a");
-link.href=movie.trackViewUrl||"#";
-link.target="_blank";
-link.rel="noopener";
-link.textContent="View Movie";
-
-div.append(image,title,link);
-box.appendChild(div);
-});
-
-if(!data.results.length)box.textContent="No movies found.";
-}catch(error){box.textContent="Movie search failed.";}
-};
-
-
-/* MUSIC SEARCH */
-
-window.searchMusic=async function(){
-const term=document.getElementById("musicSearch").value.trim();
-if(!term){notify("Enter a song or artist.");return;}
-
-const box=document.getElementById("musicResults");
-box.innerHTML="Searching...";
-
-try{
-const response=await fetch(
-"https://itunes.apple.com/search?term="+encodeURIComponent(term)+"&entity=song&limit=15"
-);
-const data=await response.json();
-box.innerHTML="";
-
-data.results.forEach(song=>{
-const div=document.createElement("div");
-div.className="item";
-
-const title=document.createElement("h3");
-title.textContent=song.trackName||"Song";
-
-const artist=document.createElement("p");
-artist.textContent=song.artistName||"";
-
-const audio=document.createElement("audio");
-audio.controls=true;
-audio.src=song.previewUrl||"";
-audio.style.width="100%";
-
-const link=document.createElement("a");
-link.href=song.trackViewUrl||"#";
-link.target="_blank";
-link.rel="noopener";
-link.textContent="View on iTunes";
-
-div.append(title,artist,audio,link);
-box.appendChild(div);
-});
-
-if(!data.results.length)box.textContent="No music found.";
-}catch(error){box.textContent="Music search failed.";}
-};
-
-
-/* COMMUNITY POSTS */
-
-window.publishPost=async function(){
-const content=document.getElementById("postText").value.trim();
-if(!content){notify("Write a post first.");return;}
-
-try{
-await addDoc(collection(db,"posts"),{
-uid:currentUser.uid,
-name:currentProfile.name,
-content:content,
-createdAt:serverTimestamp()
-});
-document.getElementById("postText").value="";
-notify("Your post has been published.");
-loadPosts();
-}catch(error){notify(error.message);}
-};
-
-async function loadPosts(){
-const box=document.getElementById("communityPosts");
-box.innerHTML="Loading posts...";
-
-try{
-const snapshot=await getDocs(collection(db,"posts"));
-box.innerHTML="";
-
-snapshot.forEach(item=>{
-const d=item.data();
-const div=document.createElement("div");
-div.className="item";
-
-const name=document.createElement("h3");
-name.textContent=d.name||"Member";
-
-const content=document.createElement("p");
-content.textContent=d.content||"";
-
-div.append(name,content);
-box.appendChild(div);
-});
-
-if(!box.innerHTML)box.textContent="No community posts yet.";
-}catch(error){box.textContent=error.message;}
-}
-
-
-/* CONTENT SUBMISSIONS */
-
-window.submitContent=async function(){
-const title=document.getElementById("contentTitle").value.trim();
-const type=document.getElementById("contentType").value;
-const artist=document.getElementById("contentArtist").value.trim();
-const link=document.getElementById("contentLink").value.trim();
-const description=document.getElementById("contentDescription").value.trim();
-
-if(!title){notify("Enter a title.");return;}
-
-try{
-await addDoc(collection(db,"submissions"),{
-uid:currentUser.uid,
-name:currentProfile.name,
-email:currentUser.email,
-title:title,
-type:type,
-artist:artist,
-link:link,
-description:description,
-status:"pending",
-createdAt:serverTimestamp()
-});
-
-notify("Content submitted successfully.");
-document.getElementById("contentTitle").value="";
-document.getElementById("contentArtist").value="";
-document.getElementById("contentLink").value="";
-document.getElementById("contentDescription").value="";
-loadSubmissions();
-}catch(error){notify(error.message);}
-};
-
-async function loadSubmissions(){
-const box=document.getElementById("mySubmissions");
-box.innerHTML="Loading...";
-
-try{
-const q=query(collection(db,"submissions"),where("uid","==",currentUser.uid));
-const snapshot=await getDocs(q);
-box.innerHTML="";
-
-snapshot.forEach(item=>{
-const d=item.data();
-const div=document.createElement("div");
-div.className="item";
-div.textContent=(d.title||"Submission")+" — "+(d.status||"pending");
-box.appendChild(div);
-});
-}catch(error){box.textContent=error.message;}
-}
-
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+let currentUser=null;
+window.showView=(id)=>{document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('nav-active',b.dataset.view===id));if(id==='account')loadCampaigns();};
+document.querySelectorAll('nav button[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function notice(msg,type=''){const el=document.getElementById('message');el.textContent=msg;el.className='notice '+type;el.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function clean(v){return String(v||'').trim();}
+window.choosePackage=(amount,name)=>{document.getElementById('packageSelect').value=amount+'|'+name;showView('submit');};
+window.syncAmount=()=>{};
+window.registerUser=async()=>{try{const name=clean(document.getElementById('authName').value),email=clean(document.getElementById('authEmail').value),password=document.getElementById('authPassword').value;if(!name||!email||password.length<6)throw Error('Enter your name, valid email and a password of at least 6 characters.');const cred=await createUserWithEmailAndPassword(auth,email,password);await setDoc(doc(db,'users',cred.user.uid),{uid:cred.user.uid,name,email,role:'user',createdAt:serverTimestamp()},{merge:true});notice('Account created successfully. You can now submit your campaign.','success');showView('submit');}catch(e){notice(e.message,'error');}};
+window.loginUser=async()=>{try{await signInWithEmailAndPassword(auth,clean(document.getElementById('authEmail').value),document.getElementById('authPassword').value);notice('You are signed in.','success');showView('submit');}catch(e){notice(e.message,'error');}};
+window.resetPassword=async()=>{try{const email=clean(document.getElementById('authEmail').value);if(!email)throw Error('Enter your email address first.');await sendPasswordResetEmail(auth,email);notice('Password reset email sent.','success');}catch(e){notice(e.message,'error');}};
+window.logoutUser=async()=>{await signOut(auth);notice('You have signed out.','success');showView('home');};
+async function imageToDataURL(file){if(!file)return '';if(!file.type.startsWith('image/'))throw Error('Payment proof must be an image.');if(file.size>5*1024*1024)throw Error('Please choose an image smaller than 5MB.');return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
+window.submitCampaign=async()=>{try{if(!currentUser){notice('Please sign in before submitting a campaign.','error');showView('login');return;}const businessName=clean(document.getElementById('businessName').value),promotionType=clean(document.getElementById('promotionType').value),promotionLink=clean(document.getElementById('promotionLink').value),campaignDescription=clean(document.getElementById('campaignDescription').value),duration=clean(document.getElementById('duration').value),paymentProofNote=clean(document.getElementById('paymentProofNote').value);if(!businessName||!promotionLink||!campaignDescription)throw Error('Please complete the business name, promotion link and campaign description.');if(!/^https?:\/\//i.test(promotionLink))throw Error('Enter a valid link beginning with https:// or http://');const [amountText,packageName]=document.getElementById('packageSelect').value.split('|');const amount=Number(amountText);const proof=await imageToDataURL(document.getElementById('paymentProofFile').files[0]);const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting...';
+await addDoc(collection(db,'promotionOrders'),{uid:currentUser.uid,email:currentUser.email||'',businessName,promotionType,promotionLink,amount,packageName,campaignDescription,requestedDuration:duration,paymentProof:proof,paymentProofNote,paymentStatus:'Pending',promotionStatus:'Pending',createdAt:serverTimestamp()});
+btn.disabled=false;btn.textContent='Submit campaign request';notice('Your campaign request was submitted. It is pending admin review. Please wait for official payment instructions before transferring money.','success');document.getElementById('businessName').value='';document.getElementById('promotionLink').value='';document.getElementById('campaignDescription').value='';document.getElementById('paymentProofNote').value='';document.getElementById('paymentProofFile').value='';showView('account');
+}catch(e){document.getElementById('submitBtn').disabled=false;document.getElementById('submitBtn').textContent='Submit campaign request';notice(e.message,'error');}};
+async function loadCampaigns(){const status=document.getElementById('accountStatus'),list=document.getElementById('campaignList');if(!currentUser){status.textContent='Sign in to view your campaign requests.';list.innerHTML='';return;}status.textContent='Signed in as '+currentUser.email;list.innerHTML='Loading...';try{const q=query(collection(db,'promotionOrders'),where('uid','==',currentUser.uid));const snap=await getDocs(q);if(snap.empty){list.innerHTML='<p class="muted">You have not submitted any campaigns yet.</p>';return;}const items=snap.docs.map(d=>({id:d.id,...d.data()}));items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));list.innerHTML=items.map(x=>`<div class="campaign"><b>${escapeHtml(x.businessName||x.promotionType||'Campaign')}</b> <span class="status">${escapeHtml(x.paymentStatus||'Pending')}</span><p class="muted">${escapeHtml(x.packageName||'Advertising package')} · ₦${Number(x.amount||0).toLocaleString('en-NG')}</p><p class="muted">Payment: ${escapeHtml(x.paymentStatus||'Pending')} · Promotion: ${escapeHtml(x.promotionStatus||'Pending')}</p><p class="muted"><a href="${safeUrl(x.promotionLink)}" target="_blank" rel="noopener">View submitted link</a></p></div>`).join('');}catch(e){list.textContent='Unable to load campaigns: '+e.message;}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function safeUrl(s){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:'#';}catch{return '#';}}
+onAuthStateChanged(auth,u=>{currentUser=u;document.getElementById('authNav').textContent=u?'Account':'Login / Register';if(u)document.getElementById('accountStatus').textContent='Signed in as '+u.email;});
+document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
