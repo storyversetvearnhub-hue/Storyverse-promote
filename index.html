@@ -10,10 +10,10 @@
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#17211c}
 header{background:linear-gradient(120deg,#075b38,#0d8954);color:#fff;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{font-weight:900;font-size:20px;letter-spacing:.2px}.brand span{color:#ffe0a0}
-nav{display:flex;gap:8px;flex-wrap:wrap}button,a.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;text-decoration:none}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{transition:.2s}nav button:hover{background:#ffffff35}button,a.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;text-decoration:none}
 nav button{background:#ffffff20;color:white}.nav-active{background:#fff!important;color:var(--green)!important}
 main{max-width:1080px;margin:28px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#0b3928,#087443);color:#fff;border-radius:22px;padding:38px 28px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center}
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 13px}.hero p{font-size:16px;line-height:1.65;color:#e4f5eb;max-width:620px}.hero-card{background:#ffffff14;border:1px solid #ffffff35;border-radius:18px;padding:20px}.hero-card strong{font-size:28px;display:block;margin:8px 0}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 13px}.hero p{font-size:16px;line-height:1.65;color:#e4f5eb;max-width:620px}.hero-card{background:#ffffff14;border:1px solid #ffffff35;border-radius:18px;padding:20px}.hero-card strong{font-size:28px;display:block;margin:8px 0}.eyebrow{display:inline-block;padding:7px 11px;border-radius:30px;background:#ffffff18;border:1px solid #ffffff30;font-size:11px;letter-spacing:1px;font-weight:800}.trust-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.trust-pill{font-size:12px;background:#ffffff16;border:1px solid #ffffff30;border-radius:30px;padding:7px 10px}.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.support-card{background:#f8fbf9;border:1px solid var(--line);border-radius:13px;padding:16px}.support-card h3{margin:0 0 8px}.field-help{font-size:12px;color:var(--muted);margin-top:5px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #0b392808}.card h3{margin:8px 0}.price{font-size:27px;font-weight:900;color:var(--green)}.muted{color:var(--muted);font-size:14px;line-height:1.55}
 section{margin:24px 0}.section-title{font-size:24px;margin:0 0 13px}.btn-primary{background:var(--gold);color:#26301f}.btn-green{background:var(--green);color:white}.btn-light{background:var(--mint);color:var(--green)}.hidden{display:none!important}
 .panel{max-width:700px;margin:20px auto}.panel h2{margin-top:0}
@@ -23,7 +23,7 @@ label{display:block;font-weight:700;font-size:14px;margin:13px 0 6px}input,selec
 .status{padding:5px 9px;border-radius:20px;background:#fff3d6;color:#79510a;font-size:12px;font-weight:700}
 footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:13px}
 .small{font-size:12px;color:var(--muted)}.campaign{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:#fff}
-@media(max-width:750px){.hero{grid-template-columns:1fr;padding:28px 20px}.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}main{margin-top:16px}}
+@media(max-width:750px){.hero{grid-template-columns:1fr;padding:28px 20px}.grid{grid-template-columns:1fr}.row,.support-grid{grid-template-columns:1fr}main{margin-top:16px}nav{width:100%}nav button{flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -34,6 +34,7 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:13px}
   <button data-view="packages">Packages</button>
   <button data-view="submit">Advertise</button>
   <button data-view="account">My Campaigns</button>
+  <button data-view="support">Customer Support</button>
   <button data-view="login" id="authNav">Login / Register</button>
  </nav>
 </header>
@@ -42,11 +43,12 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:13px}
 
 <div id="home" class="view">
  <div class="hero">
-  <div><div style="font-weight:800;color:#ffdf9b">DIGITAL ADVERTISING FOR GROWING BUSINESSES</div>
+  <div><div class="eyebrow">DIGITAL ADVERTISING FOR GROWING BUSINESSES</div>
    <h1>Your Business Deserves to Be Seen.</h1>
    <p>Promote your website, products, services and social media pages through affordable digital campaigns. StoryVerse Ads connects advertisers with the StoryVerse promotional network.</p>
    <button class="btn-primary" onclick="showView('submit')">Start Advertising</button>
    <button class="btn-light" onclick="showView('packages')">View Packages</button>
+   <div class="trust-row"><span class="trust-pill">✓ Campaign review</span><span class="trust-pill">✓ Clear package pricing</span><span class="trust-pill">✓ Advertiser support</span></div>
   </div>
   <div class="hero-card"><div>One platform for your promotion</div><strong>Advertise • Promote • Grow</strong><div class="muted" style="color:#e4f5eb">Submit your campaign, receive payment verification and follow its progress from your account.</div></div>
  </div>
@@ -55,6 +57,11 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:13px}
   <div class="card"><h3>📱 Social Media</h3><p class="muted">Promote public Facebook, Instagram, TikTok, YouTube and Telegram pages or channels.</p></div>
   <div class="card"><h3>🛍️ Products & Services</h3><p class="muted">Showcase your products, business services, events and legitimate offers.</p></div>
  </div></section>
+ <div class="grid">
+  <div class="card"><h3>01. Submit</h3><p class="muted">Tell us what you want to advertise and choose a suitable package.</p></div>
+  <div class="card"><h3>02. Review</h3><p class="muted">Our team checks the advert, link and campaign requirements.</p></div>
+  <div class="card"><h3>03. Promote</h3><p class="muted">Once approved and payment is confirmed, the campaign is arranged for promotion.</p></div>
+ </div>
  <div class="notice">Campaigns are reviewed before publication. Promotion does not guarantee sales, followers or a specific number of views. We do not accept scams, misleading claims, fake engagement or prohibited content.</div>
 </div>
 
@@ -68,7 +75,7 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:13px}
   <div class="card"><div class="muted">PRO</div><h3>Professional Campaign</h3><div class="price">₦10,000</div><p class="muted">For established brands and multi-channel campaigns.</p><button class="btn-green" onclick="choosePackage(10000,'Professional Campaign')">Choose package</button></div>
   <div class="card"><div class="muted">CUSTOM</div><h3>Enterprise Campaign</h3><div class="price">₦20,000</div><p class="muted">For larger campaigns. Contact support to confirm deliverables.</p><button class="btn-green" onclick="choosePackage(20000,'Enterprise Campaign')">Choose package</button></div>
  </div>
- <div class="notice">Important: These are proposed package prices. Do not pay until StoryVerse has confirmed the campaign deliverables, duration and current payment details.</div>
+ <div class="notice">Important: Confirm campaign deliverables and duration with StoryVerse before payment. Official payment accounts are shown on the Advertise page.</div>
 </div>
 
 <div id="login" class="view hidden">
@@ -82,7 +89,14 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:13px}
 
 <div id="submit" class="view hidden">
  <div class="panel"><h2>Submit an advertisement</h2><p class="muted">Sign in first. Your campaign will be sent to the existing StoryVerse promotionOrders collection for admin review.</p>
-  <div class="notice">Payment details are provided by StoryVerse support after your campaign request is reviewed. Do not transfer money to unofficial accounts.</div>
+  <h3>Official StoryVerse payment accounts</h3>
+  <p class="muted">Choose the account that matches your country. Confirm your campaign amount and details with StoryVerse support before transferring.</p>
+  <div class="support-grid" style="margin:14px 0">
+   <div class="support-card"><h3>🇳🇬 Nigeria — OPay</h3><p><b>Account number:</b> <span id="pay-ng">6587578800</span></p><p><b>Provider:</b> OPay</p><button class="btn-light" onclick="copyPayment('6587578800')">Copy account number</button></div>
+   <div class="support-card"><h3>🌍 Other African countries — MoMo PSB</h3><p><b>Account number:</b> <span id="pay-af">9038591351</span></p><p><b>Provider:</b> MoMo PSB</p><button class="btn-light" onclick="copyPayment('9038591351')">Copy account number</button></div>
+   <div class="support-card" style="grid-column:1/-1"><h3>🌐 International payments — USD (Raenest)</h3><p><b>Account name:</b> Anselem Agbom</p><p><b>Bank:</b> Lead Bank</p><p><b>Account number:</b> 215635880410</p><p><b>Account type:</b> Checking</p><p><b>Routing number:</b> 101019644</p><p><b>Bank address:</b> 1801 Main St, Kansas City, MO 64108, USA</p><button class="btn-light" onclick="copyPayment('215635880410')">Copy USD account number</button></div>
+  </div>
+  <div class="notice">Important: Select the correct payment route for your country. The USD account is for international USD transfers only. Enter your campaign name and registered email in the transfer narration/reference where possible. Never share your PIN, password or OTP. Payment is not confirmed until StoryVerse verifies it.</div>
   <label>Business / advertiser name</label><input id="businessName" placeholder="Business or brand name">
   <div class="row"><div><label>Promotion category</label><select id="promotionType"><option value="Website">Website</option><option value="Facebook Page">Facebook Page</option><option value="Instagram Account">Instagram Account</option><option value="TikTok Account">TikTok Account</option><option value="YouTube Channel">YouTube Channel</option><option value="WhatsApp Channel / Group">WhatsApp Channel / Group</option><option value="Telegram Channel">Telegram Channel</option><option value="Mobile App">Mobile App</option><option value="Product / Service">Product / Service</option><option value="Other">Other</option></select></div>
   <div><label>Advertising package</label><select id="packageSelect" onchange="syncAmount()"><option value="1000|Basic Promotion">₦1,000 – Basic Promotion</option><option value="2500|Business Promotion">₦2,500 – Business Promotion</option><option value="5000|Premium Promotion">₦5,000 – Premium Promotion</option><option value="10000|Professional Campaign">₦10,000 – Professional Campaign</option><option value="20000|Enterprise Campaign">₦20,000 – Enterprise Campaign</option></select></div></div>
@@ -96,11 +110,29 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:13px}
  </div>
 </div>
 
+
+<div id="support" class="view hidden">
+ <div class="panel"><h2>StoryVerse Customer Support</h2>
+  <p class="muted">Need help with an advertising package, payment verification, campaign submission or an existing promotion? Contact our support team or send a support request below.</p>
+  <div class="support-grid">
+   <div class="support-card"><h3>✉️ Email support</h3><p class="muted">For account, advertising and payment enquiries.</p><a class="btn btn-light" href="mailto:storyverseinternational@gmail.com?subject=StoryVerse%20Ads%20Support">Email customer support</a><p class="small">storyverseinternational@gmail.com</p></div>
+   <div class="support-card"><h3>🧾 Campaign assistance</h3><p class="muted">Include your campaign name and registered email so the team can identify your request.</p><button class="btn btn-green" onclick="showView('account')">View my campaigns</button></div>
+  </div>
+  <h3 style="margin-top:25px">Send a support request</h3>
+  <p class="muted">Sign in before submitting. Do not include your password, PIN, OTP or full card/bank security details.</p>
+  <label>Request category</label><select id="supportCategory"><option>General enquiry</option><option>Campaign submission</option><option>Payment verification</option><option>Campaign status</option><option>Account or login issue</option><option>Complaint or feedback</option></select>
+  <label>Subject</label><input id="supportSubject" maxlength="120" placeholder="Briefly describe what you need help with">
+  <label>Message</label><textarea id="supportMessage" maxlength="2000" placeholder="Explain the issue and include your campaign reference if available."></textarea>
+  <button class="btn-green" id="supportBtn" onclick="sendSupportRequest()">Send support request</button>
+  <div class="notice">Support requests are recorded for review. For urgent payment safety concerns, do not make another transfer until you receive confirmation through an official StoryVerse channel.</div>
+ </div>
+</div>
+
 <div id="account" class="view hidden">
  <div class="panel"><h2>My campaigns</h2><div id="accountStatus" class="muted">Sign in to view your campaign requests.</div><div id="campaignList"></div><button class="btn-light" onclick="logoutUser()">Sign out</button></div>
 </div>
 </main>
-<footer>© <span id="year"></span> StoryVerse Ads. Advertise • Promote • Grow.<br>For support, contact the official StoryVerse customer service channel.</footer>
+<footer>© <span id="year"></span> StoryVerse Ads. Advertise • Promote • Grow.<br><a href="mailto:storyverseinternational@gmail.com">Customer support</a> · Campaigns are subject to review and approval.</footer>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -122,6 +154,7 @@ document.querySelectorAll('nav button[data-view]').forEach(b=>b.addEventListener
 function notice(msg,type=''){const el=document.getElementById('message');el.textContent=msg;el.className='notice '+type;el.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
 function clean(v){return String(v||'').trim();}
 window.choosePackage=(amount,name)=>{document.getElementById('packageSelect').value=amount+'|'+name;showView('submit');};
+window.copyPayment=async(value)=>{try{await navigator.clipboard.writeText(value);notice('Account number copied.','success');}catch(e){notice('Please copy the account number manually: '+value,'error');}};
 window.syncAmount=()=>{};
 window.registerUser=async()=>{try{const name=clean(document.getElementById('authName').value),email=clean(document.getElementById('authEmail').value),password=document.getElementById('authPassword').value;if(!name||!email||password.length<6)throw Error('Enter your name, valid email and a password of at least 6 characters.');const cred=await createUserWithEmailAndPassword(auth,email,password);await setDoc(doc(db,'users',cred.user.uid),{uid:cred.user.uid,name,email,role:'user',createdAt:serverTimestamp()},{merge:true});notice('Account created successfully. You can now submit your campaign.','success');showView('submit');}catch(e){notice(e.message,'error');}};
 window.loginUser=async()=>{try{await signInWithEmailAndPassword(auth,clean(document.getElementById('authEmail').value),document.getElementById('authPassword').value);notice('You are signed in.','success');showView('submit');}catch(e){notice(e.message,'error');}};
@@ -132,6 +165,7 @@ window.submitCampaign=async()=>{try{if(!currentUser){notice('Please sign in befo
 await addDoc(collection(db,'promotionOrders'),{uid:currentUser.uid,email:currentUser.email||'',businessName,promotionType,promotionLink,amount,packageName,campaignDescription,requestedDuration:duration,paymentProof:proof,paymentProofNote,paymentStatus:'Pending',promotionStatus:'Pending',createdAt:serverTimestamp()});
 btn.disabled=false;btn.textContent='Submit campaign request';notice('Your campaign request was submitted. It is pending admin review. Please wait for official payment instructions before transferring money.','success');document.getElementById('businessName').value='';document.getElementById('promotionLink').value='';document.getElementById('campaignDescription').value='';document.getElementById('paymentProofNote').value='';document.getElementById('paymentProofFile').value='';showView('account');
 }catch(e){document.getElementById('submitBtn').disabled=false;document.getElementById('submitBtn').textContent='Submit campaign request';notice(e.message,'error');}};
+window.sendSupportRequest=async()=>{try{if(!currentUser){notice('Please sign in before sending a support request.','error');showView('login');return;}const category=clean(document.getElementById('supportCategory').value),subject=clean(document.getElementById('supportSubject').value),messageText=clean(document.getElementById('supportMessage').value);if(!subject||messageText.length<10)throw Error('Enter a subject and a message of at least 10 characters.');const btn=document.getElementById('supportBtn');btn.disabled=true;btn.textContent='Sending...';await addDoc(collection(db,'supportTickets'),{uid:currentUser.uid,email:currentUser.email||'',category,subject,message:messageText,status:'Open',createdAt:serverTimestamp()});btn.disabled=false;btn.textContent='Send support request';document.getElementById('supportSubject').value='';document.getElementById('supportMessage').value='';notice('Your support request has been sent. Our team can review it from the supportTickets collection.','success');}catch(e){document.getElementById('supportBtn').disabled=false;document.getElementById('supportBtn').textContent='Send support request';notice(e.message,'error');}};
 async function loadCampaigns(){const status=document.getElementById('accountStatus'),list=document.getElementById('campaignList');if(!currentUser){status.textContent='Sign in to view your campaign requests.';list.innerHTML='';return;}status.textContent='Signed in as '+currentUser.email;list.innerHTML='Loading...';try{const q=query(collection(db,'promotionOrders'),where('uid','==',currentUser.uid));const snap=await getDocs(q);if(snap.empty){list.innerHTML='<p class="muted">You have not submitted any campaigns yet.</p>';return;}const items=snap.docs.map(d=>({id:d.id,...d.data()}));items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));list.innerHTML=items.map(x=>`<div class="campaign"><b>${escapeHtml(x.businessName||x.promotionType||'Campaign')}</b> <span class="status">${escapeHtml(x.paymentStatus||'Pending')}</span><p class="muted">${escapeHtml(x.packageName||'Advertising package')} · ₦${Number(x.amount||0).toLocaleString('en-NG')}</p><p class="muted">Payment: ${escapeHtml(x.paymentStatus||'Pending')} · Promotion: ${escapeHtml(x.promotionStatus||'Pending')}</p><p class="muted"><a href="${safeUrl(x.promotionLink)}" target="_blank" rel="noopener">View submitted link</a></p></div>`).join('');}catch(e){list.textContent='Unable to load campaigns: '+e.message;}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function safeUrl(s){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:'#';}catch{return '#';}}
